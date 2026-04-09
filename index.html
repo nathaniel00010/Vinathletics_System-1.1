@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vinathletics — Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<div id="login-overlay" class="login-overlay">
+  <div class="login-card">
+    <div class="login-body">
+      <div class="login-header">
+        <img src="assets/logo.webp" alt="System Logo" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 16px; border: 3px solid var(--accent); box-shadow: 0 4px 12px rgba(0,0,0,0.3);">
+        
+        <h2 style="margin:0; font-size:24px; font-weight: 700;">Welcome Back</h2>
+        <span class="form-role-label" style="color:var(--muted); margin-top: 8px;">Sign in to your account</span>
+      </div>
+
+      <form onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Username / ID</label>
+          <input type="text" class="form-input" required placeholder="Enter username">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" class="form-input" required placeholder="••••••••">
+        </div>
+        <button type="submit" id="btn-login-submit" class="btn primary" style="width:100%; justify-content:center; padding:12px; font-size: 14px; margin-top: 10px;">
+          Access Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.webp" alt="Logo" class="logo-img">
+      <div>
+        <div style="font-weight:700">Vinathletics</div>
+        <div class="muted" style="font-size:12px">Management</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <a href="#" class="active" onclick="switchView('dashboard')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h8V3H3v10zM3 21h8v-6H3v6zM13 21h8V11h-8v10zM13 3v6h8V3h-8z"/></svg>
+        Dashboard
+      </a>
+      <a href="#" id="nav-members" onclick="switchView('members')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zM2 20a10 10 0 0120 0H2z"/></svg>
+        Members
+      </a>
+      <a href="#" id="nav-programs" onclick="switchView('programs')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21 8V7l-3 2-2-2-4 6-1-1-5 7h19z"/></svg>
+        Programs
+      </a>
+      <a href="#" id="nav-activity" onclick="switchView('activity')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+        Activity Logs
+      </a>
+      <a href="#" id="nav-reports" onclick="switchView('reports')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+        Reports
+      </a>
+    </nav>
+
+    <div style="margin-top: auto;">
+      <div class="muted" style="font-size:12px; margin-bottom:8px;">Quick Actions</div>
+      <div class="actions-grid">
+        <button class="btn-action" onclick="openModal('modal-member')">+ Member</button>
+        <button class="btn-action" onclick="openModal('modal-program')">+ Program</button>
+        <button class="btn-action" onclick="openModal('modal-account')">+ Account</button>
+        <button class="btn-action" onclick="openModal('modal-report')">+ Report</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="header">
+      <h2 id="page-title" style="font-size:18px; margin:0">Dashboard</h2>
+      <div style="display:flex; gap:12px; align-items:center;">
+        <button class="btn" onclick="openModal('modal-notifications')" style="padding: 8px; position: relative;" title="Updates & Announcements">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"/>
+          </svg>
+          <span id="notification-badge" style="position: absolute; top: -2px; right: -2px; background: var(--danger); width: 10px; height: 10px; border-radius: 50%; border: 2px solid #0f1724; display: none;"></span>
+        </button>
+
+        <button class="btn" onclick="openModal('modal-settings')">Settings</button>
+        <button class="btn primary" onclick="handleLogout()">Logout</button>
+      </div>
+    </header>
+
+    <div class="content-scroll">
+      <div class="print-header">
+        <img src="assets/logo.webp" alt="Vinathletics Logo">
+        <div>
+          <h2>Vinathletics Management System</h2>
+          <p>Official System Report • Generated on <span id="print-date"></span></p>
+        </div>
+      </div>
+
+      <div id="view-dashboard" class="view-section active">
+        <div class="grid-3">
+          <div class="card">
+            <div class="muted">Active Members</div>
+            <div id="stat-members" style="font-size:28px; font-weight:700; margin-top:4px">...</div>
+            <div style="color:var(--success); font-size:12px">Live Count</div>
+          </div>
+          <div class="card">
+            <div class="muted">Est. Monthly Revenue</div>
+             <div id="stat-revenue" style="font-size:28px; font-weight:700; margin-top:4px">₱0.00</div>
+            <div style="color:var(--success); font-size:12px">Based on active plans</div>
+          </div>
+          <div class="card">
+            <div class="muted">Program Engagement</div>
+             <div id="stat-programs" style="font-size:28px; font-weight:700; margin-top:4px">0</div>
+            <div style="color:var(--warning); font-size:12px">Active Programs</div>
+          </div>
+        </div>
+
+        <div id="pending-checkins-container" style="display: none; margin-top:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px;">
+                <h3 style="margin:0; color: var(--warning);">⏳ Pending Check-ins</h3>
+            </div>
+            <div class="card" style="border-left: 4px solid var(--warning); padding: 0;">
+                <table class="data-table" style="margin-top: 0;">
+                    <tbody id="pending-checkins-body">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top:24px">
+          <h3>Recent Activity Log</h3>
+          <table class="data-table">
+            <tbody id="activity-log"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="view-member-dashboard" class="view-section">
+        <div class="grid-3" style="grid-template-columns: 1fr 2fr;">
+          <div class="card" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding: 40px;">
+            <div class="muted">Current Status</div>
+            <h2 id="attend-status-text" style="margin: 10px 0 20px 0; color: var(--accent);">Not Checked In</h2>
+            
+            <button id="btn-checkin" onclick="handleCheckIn()" class="btn primary" style="font-size: 18px; padding: 15px 30px; width: 100%; justify-content: center;">
+              📍 Check In Now
+            </button>
+            <p style="font-size: 12px; color: var(--muted); margin-top: 15px;">
+              Date: <span id="attend-today-date">--</span>
+            </p>
+          </div>
+
+          <div class="card">
+             <h3>My Attendance Stats</h3>
+             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+               <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                 <div class="muted" style="font-size: 12px;">Total Days Present</div>
+                 <div id="attend-count" style="font-size: 24px; font-weight: bold; margin-top: 5px;">0</div>
+               </div>
+               <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                 <div class="muted" style="font-size: 12px;">Last Visit</div>
+                 <div id="attend-last" style="font-size: 14px; font-weight: bold; margin-top: 12px;">Never</div>
+               </div>
+             </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 24px;">
+          <h3>Attendance History</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Time In</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="attendance-table-body">
+              <tr><td colspan="3" class="muted" style="text-align:center;">Loading history...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top: 24px;">
+          <h3>My Assigned Workout Program</h3>
+          <div id="member-program-display" style="margin-top: 15px;">
+             <div class="muted" style="text-align:center; padding: 20px;">Loading program details...</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="view-members" class="view-section">
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+          <input type="text" id="member-search" onkeyup="filterMembers()" placeholder="Search members..." class="form-input" style="width:300px">
+          <div style="display:flex; gap:10px;">
+            <button class="btn" onclick="openModal('modal-archives')">🗃️ View Archives</button>
+            <button class="btn primary" onclick="openModal('modal-member')">Add Member</button>
+          </div>
+        </div>
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Member</th>
+                <th>Plan</th>
+                <th>Program</th> 
+                <th>Joined</th>
+                <th>Expiry</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="members-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="view-reports" class="view-section">
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px; align-items:center;">
+          <div>
+            <h3 style="margin:0">System Reports & Analytics</h3>
+            <div class="muted" style="font-size:12px">Financial and membership overview</div>
+          </div>
+          <button class="btn primary" onclick="window.print()">🖨️ Print Official Report</button>
+        </div>
+        
+        <div class="grid-3" style="grid-template-columns: 2fr 1fr; gap: 24px;">
+            <div class="card" style="margin: 0;">
+              <div style="display:flex; justify-content:space-between; align-items:center">
+                <h3 style="margin-top: 0;">Revenue Analytics (6 Months)</h3>
+              </div>
+              <div class="bar-chart">
+                <div id="bar-0" class="bar" data-label="Jul"></div>
+                <div id="bar-1" class="bar" data-label="Aug"></div>
+                <div id="bar-2" class="bar" data-label="Sep"></div>
+                <div id="bar-3" class="bar" data-label="Oct"></div>
+                <div id="bar-4" class="bar" data-label="Nov"></div>
+                <div id="bar-5" class="bar" data-label="Dec"></div>
+              </div>
+            </div>
+
+            <div class="card" style="margin: 0;">
+               <h3 style="margin-top: 0;">Executive Summary</h3>
+               <table class="data-table" style="margin-top: 15px;">
+                  <tbody id="report-summary-body">
+                     <tr><td class="muted">Loading data...</td></tr>
+                  </tbody>
+               </table>
+            </div>
+        </div>
+      </div>
+
+      <div id="view-programs" class="view-section">
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+          <h3>Workout Programs</h3>
+          <button class="btn primary" onclick="openModal('modal-program')">Create Program</button>
+        </div>
+        <div id="programs-grid" class="grid-3">
+          </div>
+      </div>
+
+      <div id="view-activity" class="view-section">
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px; align-items:center; flex-wrap: wrap; gap: 10px;">
+          <div>
+            <h3 style="margin:0">System Activity Logs</h3>
+            <div class="muted" style="font-size:12px">Complete history of all administrative actions and check-ins.</div>
+          </div>
+          
+          <div style="display:flex; gap:10px; align-items:center;">
+            <input type="date" id="log-date-filter" class="form-input" style="width:auto; padding: 8px;" onchange="renderFullActivityLogs()" title="Filter by Date">
+            <button class="btn" onclick="document.getElementById('log-date-filter').value=''; renderFullActivityLogs();">Clear</button>
+            <button class="btn" onclick="window.print()">🖨️ Print</button>
+            <button class="btn primary" onclick="fetchFullActivityLogs()">↻ Refresh</button>
+          </div>
+        </div>
+        
+        <div class="card">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Action</th>
+                <th>Context / Details</th>
+                <th>Date & Time</th>
+              </tr>
+            </thead>
+            <tbody id="full-activity-table-body">
+              <tr><td colspan="4" class="muted" style="text-align:center;">Loading logs...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div id="modal-member" class="modal-overlay">
+  <div class="modal-content">
+    <h3 style="margin-top:0">Add New Member</h3>
+    <form onsubmit="handleAddMember(event)">
+        <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="mem-name" class="form-input" required placeholder="e.g. John Doe">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input type="email" id="mem-email" class="form-input" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Cellphone Number</label>
+            <input type="tel" id="mem-phone" class="form-input" required placeholder="09123456789">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Membership Plan</label>
+            <select id="mem-plan" class="form-input">
+                <option value="Basic">Basic Plan (₱800)</option>
+                <option value="Premium">Premium Plan (₱1000)</option>
+                <option value="Elite">Elite Plan (₱1500)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Initial Status</label>
+            <select id="mem-status" class="form-input">
+                <option value="Active">Active</option>
+                <option value="Archived">Archived (Past Member)</option>
+            </select>
+        </div>
+
+        <hr style="border-top: 1px solid var(--border); margin: 20px 0;">
+        <h4 style="margin: 0 0 10px 0; font-size: 14px; color: var(--accent);">Login Credentials</h4>
+        
+        <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" id="mem-username" class="form-input" required placeholder="e.g. johndoe">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Temporary Password</label>
+            <input type="text" id="mem-password" class="form-input" required value="123456">
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:20px">
+            <button type="submit" class="btn primary" style="flex:1">Create Member</button>
+            <button type="button" class="btn" style="flex:1" onclick="closeModal('modal-member')">Cancel</button>
+        </div>
+    </form>
+  </div>
+</div>
+
+<div id="modal-program" class="modal-overlay">
+  <div class="modal-content">
+    <h3 style="margin-top:0">Create Workout Program</h3>
+    <form onsubmit="handleAddProgram(event)">
+        <div class="form-group">
+            <label class="form-label">Program Name</label>
+            <input type="text" id="prog-name" class="form-input" required placeholder="e.g. Summer Shred">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Difficulty</label>
+            <select id="prog-diff" class="form-input">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Duration (Weeks)</label>
+            <input type="number" id="prog-duration" class="form-input" value="4">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Daily Workouts / Exercises</label>
+            <textarea id="prog-workouts" class="form-input" rows="4" placeholder="Day 1: Bicep Curls 3x12&#10;Day 2: Rest..."></textarea>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:20px">
+            <button type="submit" class="btn primary" style="flex:1">Save Program</button>
+            <button type="button" class="btn" style="flex:1" onclick="closeModal('modal-program')">Cancel</button>
+        </div>
+    </form>
+  </div>
+</div>
+
+<div id="modal-edit-program" class="modal-overlay">
+  <div class="modal-content">
+    <h3 style="margin-top:0">Edit Workout Program</h3>
+    <form onsubmit="handleEditProgram(event)">
+        <input type="hidden" id="edit-prog-id">
+        <div class="form-group">
+            <label class="form-label">Program Name</label>
+            <input type="text" id="edit-prog-name" class="form-input" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Difficulty</label>
+            <select id="edit-prog-diff" class="form-input">
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Duration (Weeks)</label>
+            <input type="number" id="edit-prog-duration" class="form-input" required>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Daily Workouts / Exercises</label>
+            <textarea id="edit-prog-workouts" class="form-input" rows="5" placeholder="Day 1: Bicep Curls 3x12..."></textarea>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:20px">
+            <button type="submit" class="btn primary" style="flex:1">Save Changes</button>
+            <button type="button" class="btn" style="flex:1" onclick="closeModal('modal-edit-program')">Cancel</button>
+        </div>
+    </form>
+  </div>
+</div>
+
+<div id="modal-report" class="modal-overlay">
+  <div class="modal-content">
+    <h3 style="margin-top:0">Generate Report</h3>
+    <div class="form-group">
+      <label class="form-label">Report Type</label>
+      <select class="form-input">
+        <option>Financial Statement</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Date Range</label>
+      <input type="date" class="form-input">
+    </div>
+    <div style="display:flex; gap:10px; margin-top:20px">
+      <button class="btn primary" style="flex:1" onclick="handleReportDownload()">Download PDF</button>
+      <button class="btn" style="flex:1" onclick="closeModal('modal-report')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-settings" class="modal-overlay">
+  <div class="modal-content">
+    <h3 style="margin-top:0">System Settings</h3>
+    <div class="form-group">
+      <label class="form-label">Gym Name</label>
+      <input type="text" class="form-input" value="Vinathletics">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Theme</label>
+      <select id="theme-select" class="form-input" onchange="toggleTheme(this.value)">
+        <option value="dark">Dark Mode</option>
+        <option value="light">Light Mode</option>
+      </select>
+    </div>
+
+    <div id="system-accounts-section" style="margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border);">
+        <h4 style="margin: 0 0 12px 0; font-size: 14px;">Manage System Accounts</h4>
+        <div id="system-users-list" style="max-height: 150px; overflow-y: auto;">
+            <div class="muted" style="text-align:center; padding:10px;">Loading users...</div>
+        </div>
+    </div>
+
+    <div style="display:flex; gap:10px; margin-top:20px">
+        <button class="btn primary" style="width:100%" onclick="closeModal('modal-settings'); showToast('Settings saved!', 'success')">Save Changes</button>
+        <button class="btn" style="flex:1" onclick="closeModal('modal-settings')">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-account" class="modal-overlay">
+  <div class="modal-content">
+    <h3 style="margin-top:0">Create System Account</h3>
+    <form onsubmit="handleAddAccount(event)">
+        <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="acc-name" class="form-input" required placeholder="Staff Name">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" id="acc-user" class="form-input" required placeholder="login_username">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" id="acc-pass" class="form-input" required placeholder="••••••">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Role</label>
+            <select id="acc-role" class="form-input">
+                <option value="admin">Administrator</option>
+                <option value="super">Super Admin (Root)</option>
+                <option value="member">Member (View Only)</option>
+            </select>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:20px">
+            <button type="submit" class="btn primary" style="flex:1">Create Account</button>
+            <button type="button" class="btn" style="flex:1" onclick="closeModal('modal-account')">Cancel</button>
+        </div>
+    </form>
+  </div>
+</div>
+
+<div id="modal-archives" class="modal-overlay">
+  <div class="modal-content" style="max-width: 600px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h3 style="margin:0">Archived Members</h3>
+      <button class="btn" onclick="closeModal('modal-archives')">Close</button>
+    </div>
+    <div class="card" style="max-height: 400px; overflow-y: auto; padding: 0; background: transparent; border: none; box-shadow: none;">
+      <table class="data-table" style="margin-top: 0;">
+        <thead>
+          <tr>
+            <th>Member Name</th>
+            <th>Plan</th>
+            <th style="text-align:right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="archived-members-table-body">
+            </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div id="modal-assign" class="modal-overlay">
+  <div class="modal-content">
+    <h3 style="margin-top:0">Assign Program</h3>
+    <p class="muted" style="font-size: 13px; margin-bottom: 20px;">Select a workout program to assign to this member.</p>
+    
+    <input type="hidden" id="assign-member-id">
+    
+    <div class="form-group">
+      <label class="form-label">Select Program</label>
+      <select id="assign-program-select" class="form-input">
+         </select>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:20px">
+      <button class="btn primary" style="flex:1" onclick="saveProgramAssignment()">Assign Program</button>
+      <button class="btn" style="flex:1" onclick="closeModal('modal-assign')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-notifications" class="modal-overlay">
+  <div class="modal-content" style="max-width: 450px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+      <h3 style="margin:0">System & Gym Updates</h3>
+      <button class="btn-action" onclick="closeModal('modal-notifications')" style="border:none; background:transparent; font-size:16px; width:auto;">✖</button>
+    </div>
+    <div id="notifications-list" style="max-height: 400px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;">
+       <div class="muted" style="text-align:center; padding: 20px;">No new updates.</div>
+    </div>
+  </div>
+</div>
+
+<div id="modal-renew" class="modal-overlay">
+  <div class="modal-content">
+    <h3 style="margin-top:0">Renew Membership</h3>
+    <p class="muted">Renewing: <b id="renew-member-name" style="color:var(--text)"></b></p>
+    
+    <input type="hidden" id="renew-member-id">
+    
+    <div class="form-group" style="margin-top: 15px;">
+      <label class="form-label">New Expiration Date</label>
+      <input type="date" id="renew-date" class="form-input" required>
+      <div class="muted" style="font-size:11px; margin-top:6px;">Defaults to +1 Month from current expiry or today.</div>
+    </div>
+    
+    <div style="display:flex; gap:10px; margin-top:20px">
+      <button class="btn primary" style="flex:1" onclick="submitRenewal()">Confirm Renewal</button>
+      <button class="btn" style="flex:1" onclick="closeModal('modal-renew')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js?v=14"></script>
+</body>
+</html>
